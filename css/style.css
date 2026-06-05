@@ -1,0 +1,606 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0 !important;
+}
+
+body {
+    background-color: #db3c3c;
+    font-family: 'Segoe UI', sans-serif;
+    min-height: 100vh;
+    width: 100%;
+}
+
+nav {
+    
+}
+
+.navbar {
+    flex-wrap: wrap;
+    width: 100%;
+    height: 120px;
+    gap: 6px;
+    z-index: 100;
+    padding: 10px 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    color: #1a2a3a;
+    text-decoration: none;
+    transition: transform 0.18s, box-shadow 0.3s;
+    white-space: nowrap;
+}
+
+
+.nav-item:hover  { border-radius: 50px; border-color: #c88000; transition: 0.3s ease-in-out; color: white; }
+
+
+.hamburger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 10px 12px;
+    border-radius: 10px;
+    transition: background 0.3s ease-in-out;
+    margin-left: auto;
+}
+
+.hamburger-btn:hover { background: rgba(255,255,255,0.25); }
+
+.hamburger-btn span {
+    display: block;
+    width: 26px;
+    height: 3px;
+    background-color: #ffffff;
+    border-radius: 3px;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s, width 0.35s;
+    transform-origin: center;
+}
+
+.hamburger-btn.open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.hamburger-btn.open span:nth-child(2) { opacity: 0; width: 0; }
+.hamburger-btn.open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Overlay */ 
+
+.overlay-menu {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease-in-out;
+    z-index: 200;
+}
+
+.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 280px;
+    max-width: 80vw;
+    height: 100%;
+    background-color: #1e3a4a;
+    transform: translateX(100%);
+    transition: transform 0.35s;
+    z-index: 300;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+}
+
+.drawer.open {
+    transform: translateX(0);
+}
+
+.drawer-header {
+    padding: 28px 24px !important;
+    background-color: #2a4a5e;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    min-height: 72px;
+}
+
+.drawer-titulo {
+    color: #ffffff !important;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.drawer-cerrar {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 22px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.drawer-cerrar:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.15);
+}
+
+.drawer-nav {
+    padding: 16px 10px !important;
+    flex: 1;
+}
+
+.drawer-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 48px;
+    padding: 16px 26px !important;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    border-left: 4px solid transparent;
+    text-decoration: none;
+    transition: background 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.drawer-item:hover {
+    background: rgba(255,255,255,0.08);
+    color: #ffffff;
+    border-left-color: #f0c040;
+}
+
+.drawer-item.active {
+    background-color: rgba(255, 200, 60, 0.1);
+    border-left-color: #f0c040;
+    color: #f0c040;
+    font-weight: 600;
+}
+
+.drawer-item:hover .d-icono {
+    font-size: 24px;
+}
+
+.drawer-item .d-flecha {
+    margin-left: auto;
+    color: rgba(255, 255, 255, 0.3);
+    transition: transform 0.2s;
+}
+
+.drawer-item:hover .d-flecha { transform: translateX(4px); }
+
+
+.drawer-separador {
+    height: 1px;
+    background: rgba(255,255,255,0.08);
+    margin: 8px 20px;
+}
+
+.drawer-footer {
+    padding: 16px 22px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.overlay-menu.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+header {
+    background-color: #329aca;
+    height: 35vh;
+}
+
+header h1 {
+    font-size: clamp(48px, 10vw, 140px);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+section {
+    background-color: #32ca90;
+    height: 45vh;
+}
+
+main {
+    background-color: #45c4ff;
+    height: 45vh;
+}
+
+footer {
+    background-color: rgb(231, 193, 142);
+    height: 10vh;
+}
+
+li {
+    list-style: none;
+}
+
+li {
+    cursor: pointer;
+    background-color: #32ca90;
+    width: 180px;
+    height: 70px;
+    padding: 10px 20px;
+    margin: 20px;
+    border-radius: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+} 
+
+img {
+    width: 40px;
+}
+
+li:hover {
+    cursor: pointer;
+    background-color: #217e5a;
+    transition: all 0.6s ease-in-out;
+    transform: scale(95%);
+}
+
+.cajaBrief-header {
+    background-color: #db3c3c;
+    color: white;
+}
+
+
+.nav-dropdown-wrapper {
+    position: relative;
+    background: none !important;
+    width: auto !important;
+    height: 70px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-radius: 0 !important;
+    display: flex;
+    align-items: center;
+}
+
+/* El botón que dispara el dropdown */
+.nav-dropdown-btn {
+    background: #32ca90;
+    border: none;
+    cursor: pointer;
+    width: 180px;
+    height: 70px;
+    border-radius: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-family: inherit;
+    transition: background 0.3s ease-in-out, transform 0.2s;
+}
+
+.nav-dropdown-btn:hover {
+    background-color: #217e5a;
+    transform: scale(0.95);
+}
+
+.nav-dropdown-btn h3 {
+    font-size: inherit;
+    color: #1a2a3a;
+    white-space: nowrap;
+}
+
+/* La flechita rota cuando está abierto */
+.dropdown-arrow {
+    font-size: 14px;
+    color: #1a2a3a;
+    transition: transform 0.25s ease;
+    display: inline-block;
+    line-height: 1;
+}
+
+.nav-dropdown-wrapper.is-open .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+/* ── El menú flotante ─────────────────────────────────── */
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% + 10px); /* 10px de aire bajo el botón */
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    background: #1e3a4a;
+    border-radius: 14px;
+    padding: 8px 0;
+    min-width: 180px;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 999;
+    list-style: none;
+}
+
+/* Visible cuando el wrapper tiene .is-open */
+.nav-dropdown-wrapper.is-open .dropdown-menu {
+    opacity: 1;
+    pointer-events: all;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Cada fila del dropdown */
+.dropdown-li {
+    background: none !important;
+    width: auto !important;
+    height: auto !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block;
+}
+
+.dropdown-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    color: rgba(255,255,255,0.82);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+    white-space: nowrap;
+}
+
+.dropdown-link:hover {
+    background: rgba(255,255,255,0.08);
+    color: #f0c040;
+    border-left-color: #f0c040;
+}
+
+
+
+
+
+@media (min-width: 1200px) and (max-width: 1400px) {
+
+    body {
+        width: 100%;
+    }
+
+    .menu {
+        width: 100%;
+        padding: 60px;
+    }
+
+    li {
+        cursor: pointer;
+        background-color: #32ca90;
+        width: 175px;
+        height: 50px;
+        padding: 10px 20px;
+        margin: 5px;
+        border-radius: 35px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+    }
+
+    li h3 {
+        margin-right: 10px;
+    }
+
+    header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    header h1 {
+        font-size: 95px;
+    }
+
+}
+
+
+
+
+@media (min-width: 992px) and (max-width: 1199px) {
+
+    body {
+        width: 100%;
+    }
+
+    .menu {
+        width: 100%;
+        padding: 60px;
+    }
+
+    li {
+        cursor: pointer;
+        background-color: #32ca90;
+        width: 130px;
+        height: 50px;
+        padding: 10px 20px;
+        margin: 5px;
+        border-radius: 35px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+    }
+
+    header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    header h1 {
+        font-size: 95px;
+    }
+
+    
+
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+
+    body {
+        width: 100% !important;
+    }
+
+    .navbar {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 0 40px !important;
+        height: 64px;
+    }
+
+    .ocultar-menu {
+        display: none !important;
+    }
+
+    .nav-dropdown-btn {
+        width: 120px;
+        height: 20px;
+        font-size: 11px;
+    }
+
+    .hamburger-btn {
+        display: flex;
+    }
+
+    .navbar::before {
+        content: 'Proceso de Diseño';
+        flex: 1;
+        font-weight: 700;
+        font-size: 15px;
+        color: #ffffff;
+    }
+
+    header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    li {
+        cursor: pointer;
+        background-color: #32ca90;
+        width: 70px;
+        height: 40px;
+        padding: 10px 20px;
+        margin: 5px;
+        border-radius: 35px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 9px;
+    }
+
+    header h1 {
+        font-size: 95px;
+    }
+    
+
+}
+
+@media (min-width: 0) and (max-width: 767px) {
+
+    body {
+        width: 100% !important;
+    }
+
+    .navbar {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 0 40px !important;
+        height: 64px;
+    }
+
+    .ocultar-menu {
+        display: none !important;
+    }
+
+    .hamburger-btn {
+        display: flex;
+    }
+
+    .navbar::before {
+        content: 'Proceso de Diseño';
+        flex: 1;
+        font-weight: 700;
+        font-size: 15px;
+        color: #ffffff;
+    }
+
+    header {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    li {
+        cursor: pointer;
+        background-color: #32ca90;
+        width: 70px;
+        height: 40px;
+        padding: 10px 20px;
+        margin: 5px;
+        border-radius: 35px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 9px;
+    }
+
+    header h1 {
+        font-size: 65px;
+    }
+
+}
+
+@media (min-width: 992px) {
+    .hamburger-btn {
+        display: none !important;
+    }
+    .ocultar-menu {
+        display: flex !important;
+    }
+}
+
+@media (max-width: 991px) {
+    .hamburger-btn {
+        display: flex !important;
+    }
+    .ocultar-menu {
+        display: none !important;
+    }
+}
+

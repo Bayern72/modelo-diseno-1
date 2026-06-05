@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CREACIÓN PROTOTIPO 12</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/flexboxgrid.min.css" />
+  </head>
+
+  <body>
+    <div class="drawer" id="drawer">
+      <!-- Cabecera del drawer -->
+      <div class="drawer-header">
+        <span class="drawer-titulo">🗂 Proceso de Diseño</span>
+        <button class="drawer-cerrar" id="drawerCerrar">✕</button>
+      </div>
+
+      
+      <nav class="drawer-nav">
+
+        <a class="drawer-item active" href="index.html">
+          <span class="d-icono">📋</span>
+          Investigación
+          <span class="d-flecha">›</span>
+        </a>
+
+        <a class="drawer-item" href="brief.html">
+          <span class="d-icono">🔍</span>
+          Brief
+          <span class="d-flecha">›</span>
+        </a>
+
+        <a class="drawer-item" href="idea.html">
+          <span class="d-icono">👁️</span>
+          Idea
+          <span class="d-flecha">›</span>
+        </a>
+
+        <a class="drawer-item" href="concepto.html">
+          <span class="d-icono">🖥️</span>
+          Concepto
+          <span class="d-flecha">›</span>
+        </a>
+
+        <!-- Separador visual entre grupos -->
+        <div class="drawer-separador"></div>
+
+        <a class="drawer-item" href="manualdemarca.html">
+          <span class="d-icono">📄</span>
+          Manual
+          <span class="d-flecha">›</span>
+        </a>
+
+        <!-- Este ítem agrupa 3 páginas en una sola entrada -->
+        <a class="drawer-item" href="sckecth.html">
+          <span class="d-icono">✏️</span>
+          Sketch / Wireframe / MockUp
+          <span class="d-flecha">›</span>
+        </a>
+
+        <div class="drawer-separador"></div>
+
+        <a class="drawer-item" href="prototipo.html">
+          <span class="d-icono">⭕</span>
+          Prototipo
+          <span class="d-flecha">›</span>
+        </a>
+      </nav>
+
+      
+
+      <div class="drawer-footer">AJA — Proceso UX/UI</div>
+    </div>
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <nav class="col-xs-12 col-sm-12 col-md-12 col-lg-12 menu navbar" id="navbar" data-active="Investigación">
+                <ul style="display: flex; justify-content: space-around; align-items: center;" class="ocultar-menu">
+                    <li>
+                        <a class="nav-item active" href="index.html" data-section="Investigación">
+                        <h3>Investigación</h3>
+                        <span class="nav-icon"><img class="icon" src="images/SVG/Recurso 1.svg" alt=""/></span>
+                    </a>
+                    </li>
+                    <li>
+                        <a class="nav-item" href="brief.html" data-section="Brief">
+                            <h3>Brief</h3>
+                            <span class="nav-icon"><img class="icon" src="images/SVG/Recurso 2.svg" alt=""/></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-item" href="idea.html" data-section="Idea">
+                            <h3>Idea</h3>
+                            <span class="nav-icon"><img class="icon" src="images/SVG/Recurso 3.svg" alt=""/></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-item" href="concepto.html" data-section="Concepto">
+                            <h3>Concepto</h3>
+                            <span class="nav-icon"><img class="icon" src="images/SVG/Recurso 4.svg" alt=""/></span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-item" href="manualdemarca.html" data-section="Manual">
+                            <h3>Manual</h3>
+                            <span class="nav-icon"><img class="icon" src="images/SVG/Recurso 1.svg" alt=""/></span>
+                        </a>
+                    </li>
+                    
+                    <li class="nav-dropdown-wrapper">
+                        <button class="nav-item nav-dropdown-btn" aria-expanded="false">
+                            <h3>Diseño</h3>
+                            <span class="nav-icon"><img class="icon" src="images/SVG/Recurso 2.svg" alt=""/></span>
+                            <span class="dropdown-arrow">▾</span>
+                        </button>
+                    
+                        <ul class="dropdown-menu">
+                            <li class="dropdown-li">
+                                <a href="sckecth.html" class="dropdown-link">
+                                    ✏️ Sketch
+                                </a>
+                            </li>
+                            <li class="dropdown-li">
+                                <a href="wireframe.html" class="dropdown-link">
+                                    📐 Wireframe
+                                </a>
+                            </li>
+                            <li class="dropdown-li">
+                                <a href="mockup.html" class="dropdown-link">
+                                    🖼️ MockUp
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a class="nav-item" href="prototipo.html" data-section="Prototipo">
+                            <h3>Prototipo</h3>
+                            <span class="nav-icon"><img class="icon" src="images/SVG/Recurso 3.svg" alt=""/></span>
+                        </a>
+                    </li>
+                </ul>
+
+                <button class="hamburger-btn" id="hamburgerBtn" aria-label="Abrir Menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+
+            <header class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+              <h1>PROTOTIPO</h1>
+            </header>
+            <section class="col-xs-12 col-sm-12 col-md-6 col-lg-3">
+              <h2>CAJA</h2>
+            </section>
+            <main class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+              <h2>CAJA</h2>
+            </main>
+            <aside class="col-xs-12 col-sm-12 col-md-12 col-lg-3">
+              <h2>CAJA</h2>
+            </aside>
+            <footer class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+              <h2>CAJA</h2>
+            </footer>
+            
+
+        </div>
+
+    </div>
+
+    <div class="overlay-menu" id="overlayMenu"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
